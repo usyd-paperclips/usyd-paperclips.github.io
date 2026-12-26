@@ -1,43 +1,81 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Events and Discussions | Paperclips</title>
-    <link rel="icon" type="image/png" href="images/no-hand-paperclips-logo_Hand%20only.png">
+    <title>Social Events | USYD Paperclips</title>
+    <meta name="description" content="Events run by Paperclips, a student initiative at the University of Sydney.">
+    <link rel="icon" type="image/png" href="images/paperclips-emblem.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
     <link href="style.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <header>
+<header class="masthead">
+    <div class="wrap">
+        <img src="images/paperclips-emblem.png" alt="" width="84" height="84">
+        <div>
+            <p class="site-title"><a href="index.html">USYD Paperclips</a></p>
+        </div>
+        <a class="join" href="contact.html#join">Join us</a>
+    </div>
+</header>
 
-        <h1>Paperclips</h1>
+<nav class="menu" aria-label="Main menu">
+    <div class="wrap">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs &amp; Research</a>
+        <a href="discussions.html" aria-current="page">Social Events</a>
+        <a href="about.html">About Us &amp; Lore</a>
+        <a href="resources.html">Resources</a>
+        <a href="support.html">Our Partners</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
 
-        <nav>
-            <a href="index.html">Paperclips</a>
-            <a href="about.html">About Us</a>
-            <a href="discussions.html" aria-current="page">Discussions</a>
-            <a href="support.html">Support Us</a>
-            <a href="contact.html">Contact</a>
-            <a href="the-lore.html">The Lore</a>
-        </nav>
+<main>
 
-    </header>
+<div class="page-panel">
+<div class="wrap">
+    <h1>Social Events</h1>
+    <p>We run fun events (e.g. murder mysteries) alongside our <a href="programs.html">programs</a>.</p>
+</div>
+</div>
 
-    <h1>Events & Discussions</h1>
+<section class="upcoming wrap">
 
-    <section class="sessions">
+    <h2>Semester 1, 2027</h2>
 
-        <!-- LATEST EVENT: Always displayed, not collapsible. -->
+    <p>Stay up to date through our Instagram <a href="https://www.instagram.com/usyd.paperclips/" target="_blank" rel="noopener">@usyd.paperclips</a> or <a href="contact.html#join">sign up</a>.</p>
 
-        <div class="latest-session">
+    <ul class="planned">
+        <li><h3>Welcome &amp; Board Games</h3><p>Meet the Paperclips team and chat with people in AI safety over free food. Hear what we've got planned for this semester.</p></li>
+        <li><h3>Murder Mystery <span>@ Broad Church</span></h3><p>Visit a gothic revival mission hall and investigate a post-apocalyptic scenario. At the end, we compare what happened in the game with the actual capabilities AI agents have today.</p></li>
+        <li><h3>Policy Panel</h3><p>Meet people working in policy and governance. If you're studying politics, philosophy, IR or economics this is the perfect chance to ask about a career in your field.</p></li>
+        <li><h3>Estimathon <span>A Workshop on P(doom), Philosophies &amp; Probabilities</span></h3><p>What's your probability estimate that it will become possible and financially feasible to build relevantly powerful and agentic AI systems? Expect discussions that you'll think about long after the game.</p></li>
+        <li><h3>Hackathon</h3><p>Team up to build something that helps make AI safer with $$$ up for grabs.</p></li>
+        <li><h3>AI Safety <span>Collab with Effective Altruism USYD</span></h3><p>Why AI safety might be the most impactful career you will consider, and why it has something for you whether you're into philosophy, law, CS&nbsp;&amp;&nbsp;maths.</p></li>
+        <li><h3>Opportunities Evening</h3><p>An interest in AI safety gets you many opportunities. We'll spend a cozy evening late in the semester with snacks applying for free travel to conferences and fellowships.</p></li>
+        <li><h3>End of Sem Celebration</h3><p>If you've been an active member, we'll shout you dinner together somewhere nice :D</p></li>
+    </ul>
 
-            <h2>Societal Resilience: The Age of AI</h2>
-            <p class="session-question">16 October 2026</p>
+</section>
+
+<section class="past" id="past-events">
+<div class="wrap">
+
+    <h2>Past events</h2>
+
+    <!-- To add a newer event, copy the whole <article> and put the new one above it. -->
+
+    <article class="event">
+        <img src="images/societal-res-web.jpg" alt="Group photo from Societal Resilience: The Age of AI" width="1600" height="1200">
+        <div>
+            <h3>Societal Resilience: The Age of AI</h3>
+            <p class="event-date">16 October 2026</p>
 
             <p>
                 AI is advancing rapidly, but society may not be ready for what's coming.
@@ -47,48 +85,42 @@
                 and an interactive wargame.
             </p>
 
-            <img
-                src="images/societal-res.jpg"
-                alt="Paperclips' Societal Resilience: The Age of AI event"
-                class="session-photo"
-            >
+            <details>
+                <summary>What we did</summary>
 
-            <p><strong>What we did</strong></p>
-            <ul>
-                <li>AI briefing: An introduction to recent AI developments, what's at stake, and what we can do about it.</li>
-                <li>Wargame: Worked in teams to navigate a hypothetical AI crisis and make decisions that could shape society's future.</li>
-                <li>Networking: Connected with AI safety professionals and other University of Sydney students over free food and dessert.</li>
-            </ul>
+                <ul>
+                    <li><strong>AI briefing:</strong> An introduction to recent AI developments, what's at stake, and what we can do about it.</li>
+                    <li><strong>Wargame:</strong> Worked in teams to navigate a hypothetical AI crisis and make decisions that could shape society's future.</li>
+                    <li><strong>Networking:</strong> Connected with AI safety professionals and other University of Sydney students over free food and dessert.</li>
+                </ul>
 
-            <p>
-                The event brought together students from different academic backgrounds
-                to think about the societal implications of increasingly capable AI systems.
-                No prior knowledge of AI was needed.
-            </p>
-
+                <p>
+                    The event brought together students from different academic backgrounds
+                    to think about the societal implications of increasingly capable AI systems.
+                    No prior knowledge of AI was needed.
+                </p>
+            </details>
         </div>
+    </article>
 
-        <!-- OLDER EVENTS: Add future events above this section and move previous latest events here. -->
+</div>
+</section>
 
-        <!--
-        <details>
-            <summary>
-                <span>Previous Event Title</span>
-                <span class="session-question">Date</span>
-            </summary>
+</main>
 
-            <p>Event description.</p>
-
-        </details>
-        -->
-
-    </section>
-
-
-    <footer>
-        <p>Paperclips &middot; University of Sydney &middot; Instagram: <a href="https://www.instagram.com/usyd.paperclips/">usyd.paperclips</a></p>
-        <a class="footer-usu" href="https://usu.edu.au/" target="_blank" rel="noopener"><img src="images/usu-clubs-logo-black.png" alt="USU Clubs" width="110" height="17"></a>
-    </footer>
+<footer>
+    <div class="wrap">
+        <div>
+            <p><strong>Paperclips</strong>, University of Sydney</p>
+            <p>Email: <a href="mailto:usyd.paperclips@gmail.com">usyd.paperclips@gmail.com</a></p>
+            <p>Instagram: <a href="https://www.instagram.com/usyd.paperclips/" target="_blank" rel="noopener">usyd.paperclips</a></p>
+        </div>
+        <div class="footer-usu">
+            <a href="https://usu.edu.au/" target="_blank" rel="noopener"><img src="images/usu-clubs-logo-black.png" alt="USU Clubs" width="150" height="23"></a>
+            <p>The <a href="https://usu.edu.au/" target="_blank" rel="noopener">University of Sydney Union (USU)</a> supports student clubs and societies on campus, including Paperclips.</p>
+        </div>
+    </div>
+</footer>
 
 </body>
 </html>
