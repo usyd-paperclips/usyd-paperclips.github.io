@@ -124,12 +124,12 @@ nav.menu a:first-child{width: 84px; padding-left: 0; padding-right: 0; text-alig
 /* The width of each name, so the boxes don't move while the font loads.
    If you rename a menu item, change its width here too (or delete its line). */
 nav.menu a:not(:first-child){flex: 1 0 auto; box-sizing: content-box; text-align: center}
-nav.menu a[href="programs.html"]{width: 4.41em}
-nav.menu a[href="discussions.html"]{width: 5.95em}
-nav.menu a[href="resources.html"]{width: 4.65em}
-nav.menu a[href="support.html"]{width: 5.88em}
-nav.menu a[href="contact.html"]{width: 3.71em}
-nav.menu a[href="about.html"]{width: 7.44em}
+nav.menu a[href="programs"]{width: 4.41em}
+nav.menu a[href="events"]{width: 5.95em}
+nav.menu a[href="resources"]{width: 4.65em}
+nav.menu a[href="partners"]{width: 5.88em}
+nav.menu a[href="contact"]{width: 3.71em}
+nav.menu a[href="about"]{width: 7.44em}
 
 /* Slightly smaller on tablets, so the menu stays on one line */
 @media (min-width: 740px) and (max-width: 869px){
