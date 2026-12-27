@@ -919,6 +919,13 @@ details p{margin: 12px 0 4px}
 
 .supporter-logo .country{width: auto; padding-left: 7px; border-left: 2px solid #f68b1e; color: #000; font: 700 16.5px/16.5px "Saira Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.02em}
 
+/* The Data^Impact logo is text on their own website too */
+.supporter-logo a.data-impact{gap: 0; color: #000; font: 700 25px/1 "JetBrains Mono", Menlo, monospace; text-decoration: none; white-space: nowrap}
+
+.data-impact .prompt{width: auto; margin-right: 9px; color: #77727d; font-weight: 400}
+
+.data-impact sup{align-self: flex-start; margin-top: -4px; font-size: 0.62em; font-weight: 400; line-height: 1}
+
 /* Advisers: side by side, each with a photo and the description beside it */
 .advisors{padding-bottom: 64px}
 
