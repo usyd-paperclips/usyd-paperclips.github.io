@@ -29,7 +29,7 @@
 <nav class="menu" aria-label="Main menu">
     <div class="wrap">
         <a href="index.html" aria-current="page">Home</a>
-        <a href="programs.html">Programs &amp; Research</a>
+        <a href="programs.html">Programs</a>
         <a href="discussions.html">Social Events</a>
         <a href="about.html">About Us &amp; Lore</a>
         <a href="resources.html">Resources</a>
@@ -45,11 +45,11 @@
     <div>
         <p>The University of Sydney student initiative tackling the <span class="nowrap">socio-economic</span> challenges of advanced artificial intelligence.</p>
 
-        <a class="button" href="#opportunities">Apply for one of our fellowships</a>
+        <a class="button" href="#opportunities">Check out our programs</a>
     </div>
 
     <figure>
-        <img src="images/societal-res-web.jpg" alt="Students and guests at the first Paperclips event" width="1600" height="1200">
+        <img src="images/societal-res-web.jpg" alt="Students and guests at the first Paperclips event" width="1200" height="900">
         <figcaption>Our first event, <a href="discussions.html#past-events">Societal Resilience: The Age of AI</a>, October 2026</figcaption>
     </figure>
 </div>
@@ -195,6 +195,16 @@
     window.addEventListener('resize', queue);
     window.addEventListener('load', queue);
 })();
+</script>
+
+<script>
+// "Check out our programs" glides down to Opportunities, unless the visitor has turned animations off
+document.querySelector('.home-top a.button').addEventListener('click', event => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    event.preventDefault();
+    history.pushState(null, '', '#opportunities');
+    document.querySelector('#opportunities').scrollIntoView({behavior: 'smooth'});
+});
 </script>
 
 </body>
