@@ -211,7 +211,7 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 .intro figcaption{font-size: 14px}
 
 /* Mission on the left, quotes on the right; same columns as the opening line and photo above */
-.mission{display: grid; grid-template-columns: 13fr 12fr; gap: clamp(40px, 6vw, 76px); align-items: start; margin-bottom: 66px}
+.mission{display: grid; grid-template-columns: 13fr 12fr; gap: clamp(40px, 6vw, 76px); align-items: start; margin-bottom: 54px}
 
 /* Larger than the usual text, as this opens the section without a heading */
 .mission > div:first-child p{margin-bottom: 18px; font-size: 18.75px; line-height: 1.5; text-wrap: pretty}
@@ -221,14 +221,11 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 .mission blockquote{margin: 0 0 24px; padding: 0; font-size: 18.5px; line-height: 1.5}
 
 /* Staggered: the first quote sits to the left, the second to the right */
-.mission blockquote:first-of-type{max-width: 310px; margin-bottom: 58px}
+.mission blockquote:first-of-type{max-width: 310px; margin-bottom: 96px}
 
 .mission blockquote .quote-source{max-width: 280px}
 
-.mission blockquote:last-child .quote-source{margin-left: auto}
-
-/* Keeps the second half of the quote together on its own line where there is room */
-.quote-line{display: inline-block}
+.mission blockquote:last-child .quote-source{max-width: 190px; margin-left: auto}
 
 .mission blockquote:last-child{max-width: 345px; margin: 0 0 0 auto; text-align: right}
 
@@ -237,7 +234,7 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 
 .mission-quotes blockquote{position: relative}
 
-.ribbon{position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible}
+.ribbon{position: absolute; top: 0; left: 0; width: 100%; height: 332px; overflow: visible}
 
 .ribbon-draw{fill: none; stroke: #ffffff; stroke-width: 30; stroke-dasharray: 1; stroke-dashoffset: 0}
 
@@ -264,19 +261,31 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 }
 
 /* Same width as the paragraphs, so the buttons sit close to the text */
-.opportunities{display: grid; gap: 32px; max-width: 732px; margin: 22px 0 40px}
+.opportunities{display: grid; gap: 36px; max-width: 776px; margin: 22px 0 40px}
 
 .opportunity{
-    display: flex; justify-content: space-between; align-items: center; gap: 40px;
+    display: flex; justify-content: space-between; align-items: center; gap: 64px;
 }
 
 .opportunity h3{font-size: 18.5px}
 
 .opportunity p{margin: 0}
 
-.opportunity > a.button{flex: none; padding: 11px 22px 8px; font-size: 17px}
+.opportunity > a.button{flex: none; padding: 16px 32px 13px; font-size: 17px}
 
 .opportunity .open-soon{flex: none; color: var(--muted)}
+
+/* Leaves white space above "How to join" when "Join us" or "Sign up" jumps to it */
+#join{scroll-margin-top: 36px}
+
+/* "How to join" on Contact: just the names and their buttons */
+.join-forms{gap: 14px; max-width: 540px; margin: 20px 0 44px}
+
+.join-forms .opportunity{display: flex; gap: 24px}
+
+.join-forms h3{margin: 0}
+
+.join-forms .opportunity > a.button{margin: 0; padding: 13px 28px 10px}
 
 
 /* Link to another page at the end of a section */
@@ -577,17 +586,17 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 .stream h3{margin-bottom: 6px; font-size: 17.5px}
 
 /* "Express interest": at the end of each fellowship, or beside its name where there is room */
-.stream > a.button{margin: 22px 0 2px; padding: 10px 20px 7px; font-size: 16px}
+.stream > a.button{margin: 26px 0 6px; padding: 15px 30px 12px; font-size: 16px}
 
 .stream > .open-soon{display: inline-block; margin: 14px 0 10px; color: var(--muted); font-family: var(--sans); font-size: 16px}
 
 @media (min-width: 960px){
-    .stream > a.button, .stream > .open-soon{position: absolute; top: 31px; right: 0; margin: 0}
+    .stream > a.button, .stream > .open-soon{position: absolute; top: 24px; right: 0; margin: 0}
 
     .stream > .open-soon{top: 39px}
 
     /* Keeps the text clear of the button */
-    .stream h2{margin-bottom: 20px}
+    .stream h2{margin-bottom: 32px}
 }
 
 /* Vanessa's quotes: they sit under the side menu, next to the section they belong to */
@@ -1152,7 +1161,9 @@ footer a.button:hover{background-color: #bab6de}
 
     .opportunity{display: block}
 
-    .opportunity > a, .opportunity .open-soon{display: inline-block; margin-top: 14px}
+    .opportunity > a, .opportunity .open-soon{display: inline-block; margin-top: 20px}
+
+    .join-forms .opportunity > a.button{padding: 12px 18px 9px; font-size: 16px}
 
     .page-body{padding-top: 32px; padding-bottom: 48px}
 
@@ -1232,7 +1243,7 @@ footer a.button:hover{background-color: #bab6de}
 
     .mission > div:first-child p{margin-bottom: 14px; font-size: 17.5px}
 
-    .mission blockquote .quote-source{max-width: none}
+    .mission blockquote .quote-source, .mission blockquote:last-child .quote-source{max-width: none}
 
     .mission blockquote:first-of-type, .mission blockquote:last-child{max-width: none; margin-left: 0; text-align: left}
 
