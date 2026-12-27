@@ -57,7 +57,7 @@ h2{margin: 48px 0 12px; font-size: 26.5px}
 h3{margin: 0 0 4px; font-size: 21px}
 
 /* Smaller headings within a page section */
-main > h3, .lore > h3{margin: 30px 0 8px}
+main > h3{margin: 30px 0 8px}
 
 h4{margin: 0 0 8px; font-size: 17.5px}
 
@@ -208,13 +208,6 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 .intro figcaption{font-size: 14px}
 
 /* Mission on the left, quotes on the right; same columns as the opening line and photo above */
-/* Sign-up strip at the bottom of Home: heading on the left, button on the right */
-.sign-up{display: grid; grid-template-columns: 13fr 12fr; gap: clamp(40px, 6vw, 76px); align-items: start; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--rule)}
-
-.sign-up h2{margin: 0}
-
-.sign-up p{margin-bottom: 16px}
-
 .mission{display: grid; grid-template-columns: 13fr 12fr; gap: clamp(40px, 6vw, 76px); align-items: start; margin-bottom: 66px}
 
 /* Larger than the usual text, as this opens the section without a heading */
@@ -245,17 +238,13 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 
 .ribbon-draw{fill: none; stroke: #ffffff; stroke-width: 30; stroke-dasharray: 1; stroke-dashoffset: 0}
 
-/* Half a second after you reach them, the ribbon draws itself from top to bottom and each quote fades in as it goes past */
-@media (min-width: 701px) and (prefers-reduced-motion: no-preference){
-    .ribbon-draw{transition: stroke-dashoffset 1.6s ease-in-out .5s}
-
-    .mission-quotes blockquote{transition: opacity .7s .5s}
-
-    .mission-quotes blockquote:last-child{transition-delay: 1.2s}
-
+/* The script on Home draws the ribbon and fades the quotes in as you scroll */
+@media screen and (min-width: 701px) and (prefers-reduced-motion: no-preference){
     .quotes-wait .ribbon-draw{stroke-dashoffset: 1}
 
-    .quotes-wait .mission-quotes blockquote{opacity: 0}
+    .quotes-wait .mission-quotes blockquote{opacity: var(--seen, 0)}
+
+    .quotes-wait .mission-quotes blockquote:focus-within{opacity: 1}
 }
 
 .mission blockquote p{margin-bottom: 4px; color: var(--muted); font-style: italic; text-wrap: balance}
@@ -272,17 +261,17 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 }
 
 /* Same width as the paragraphs, so the buttons sit close to the text */
-.opportunities{display: grid; gap: 32px; max-width: 700px; margin: 22px 0 40px}
+.opportunities{display: grid; gap: 32px; max-width: 732px; margin: 22px 0 40px}
 
 .opportunity{
-    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 40px;
 }
 
 .opportunity h3{font-size: 18.5px}
 
 .opportunity p{margin: 0}
 
-.opportunity > a.button{flex: none; padding: 8px 16px 5px; font-size: 17px}
+.opportunity > a.button{flex: none; padding: 11px 22px 8px; font-size: 17px}
 
 .opportunity .open-soon{flex: none; color: var(--muted)}
 
@@ -292,12 +281,37 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 
 
 /* About page */
-.page-panel .values{margin-top: 14px; font-size: 17px}
+.about{font-size: 16px}
 
-.page-body{padding-top: 44px; padding-bottom: 72px}
+.about .page-panel h1{margin-bottom: 0}
+
+/* Every section starts the same way: a thin line, then its heading */
+.about-heading, .about-columns{margin: 40px 0 0; padding-top: 28px; border-top: 1px solid var(--rule)}
+
+.about-heading{margin-bottom: 14px; line-height: 1.2}
+
+.page-body > .about-heading:first-child{margin-top: 0; padding-top: 0; border-top: 0}
+
+/* The mission runs over two columns */
+.about-intro{columns: 2; column-gap: 44px; font-size: 17.5px; line-height: 1.55}
+
+.about-intro p{max-width: none; margin: 0 0 12px; break-inside: avoid; text-wrap: pretty}
+
+/* The scroll margin is how far below the top of the window "Back to text" lands (bigger = higher up the page) */
+.about-intro sup{font-size: 12px; line-height: 0; scroll-margin-top: 280px}
+
+.about-intro sup a{padding: 0 3px}
+
+.about-intro a:not(:hover), .footnote a:not(:hover){text-decoration: none}
+
+.footnote{max-width: none; margin: 32px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14.5px}
+
+.about figcaption{font-size: 14px}
+
+.page-body{padding-top: 40px; padding-bottom: 64px}
 
 /* Two columns of text above the team; same columns as the home page */
-.about-columns{display: grid; grid-template-columns: 13fr 12fr; gap: clamp(40px, 6vw, 76px); margin-bottom: 56px}
+.about-columns{display: grid; grid-template-columns: 13fr 12fr; gap: clamp(40px, 6vw, 76px)}
 
 .about-columns section:first-child h2{margin-top: 0}
 
@@ -305,43 +319,189 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 
 .about-columns section p:last-child{margin-bottom: 0}
 
-.about-logo{display: block; width: 260px; height: auto; margin-top: 28px}
+.about-photo{display: block; width: 100%}
 
-/* The President's message and AIST's quote, in the same lighter italics as the quotes on Home */
-.about-quote{max-width: none; margin: 0; padding: 0; font-size: 18px; line-height: 1.55}
+/* The President's message and the other quotes, in the same lighter italics as the quotes on Home */
+.about-quote{max-width: none; margin: 0; padding: 0; font-size: 16.5px; line-height: 1.55}
 
-.about-quote-wide{margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px solid var(--rule); font-size: 18.5px}
+.risks{display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 20px 0 28px}
+
+.risks h3{margin-bottom: 4px; font-size: 17.5px}
+
+.risks p{margin: 0; text-wrap: pretty}
+
+.risk-quotes{display: grid; grid-template-columns: 1fr 1fr; gap: 16px}
+
+.risk-quote{padding: 22px 26px; background-color: var(--pale-lavender)}
+
+.risk-quote p:first-child{max-width: none; margin-bottom: 8px; color: var(--text); font-size: 20px; line-height: 1.4}
+
+.risk-quote .quote-source{max-width: none}
 
 .about-quote p{max-width: 760px; margin-bottom: 14px; color: var(--muted); font-style: italic; text-wrap: pretty}
 
 .about-quote .quote-source{margin-bottom: 0; font-family: var(--sans); font-size: 14.5px; font-style: normal}
+
+/* Vanessa's sign-off, at the right of the last line of the message */
+.message-end{display: flex; align-items: baseline; justify-content: space-between; gap: 16px}
+
+.message-end p{margin: 0}
+
+.message-end .quote-source{flex: none}
 
 .about-quote a:not(:hover){text-decoration: none}
 
 /* Castoro has no bold, so the outline thickens the browser's version */
 .about-quote strong{color: var(--text); font-family: inherit; font-weight: bold; -webkit-text-stroke: .25px currentColor}
 
-.person{
-    display: grid; grid-template-columns: 170px 1fr; gap: 28px; align-items: start;
-    padding: 28px 0; border-top: 1px solid var(--rule);
+/* The team, as cards that flip over when clicked: photo on the front, bio on the back */
+.team{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 40px}
+
+/* Thin purple outline on both sides of the card; the folded corner carries it along the crease */
+.person{--outline: #a9a1d8}
+
+.person-front, .person-back{border: 1px solid var(--outline)}
+
+.person-front{display: flex; flex-direction: column; align-items: center; padding-bottom: 28px; background-color: #f4f3fa; text-align: center}
+
+/* The photo takes whatever height the bio on the other side needs */
+.person img{display: block; flex: 1 1 200px; width: 100%; height: 200px; min-height: 200px; margin-bottom: 12px; object-fit: cover; object-position: 50% 35%}
+
+.person h3{margin-bottom: 0; font-size: 17.5px}
+
+.person .role{margin: 1px 0 0; color: var(--muted); font-size: 14.5px}
+
+/* Name with the LinkedIn icon to its right */
+.person-name{position: relative; left: 6px; display: flex; justify-content: center; align-items: center; gap: 3px}
+
+.person-linkedin{position: relative; top: 2px; flex: none; margin: -2px 0; padding: 4px; color: var(--text); line-height: 0}
+
+.person-linkedin[href]:hover{color: var(--purple)}
+
+.person-linkedin svg{width: 22px; height: 22px}
+
+.person-back{display: flex; flex-direction: column; align-items: center; padding: 23px 23px 15px; background-color: var(--pale-lavender)}
+
+.person-back p{flex: 1; margin: 0; font-size: 14.5px; line-height: 1.5; text-wrap: pretty}
+
+/* Signed at the bottom right, level with the folded corner */
+.person-back .sign-off{flex: none; align-self: flex-end; margin-top: 12px; font-style: italic}
+
+/* Folded corner: the page showing behind it, the arrow's tail, the flap, then the rest of the arrow.
+   The flap is flat and only a little darker than the card, so it stays soft */
+.corner{
+    position: absolute; right: -1px; bottom: -1px; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 0; cursor: pointer;
+    background: linear-gradient(135deg, transparent 49.5%, var(--page) 50.5%);
+    box-shadow: 1px 1px 0 var(--page); /* hides the last trace of the outline outside the crease */
 }
 
-.person img{display: block; width: 100%}
+.flap{position: absolute; inset: 0; background: linear-gradient(135deg, #dedbef calc(50% - 1.3px), var(--outline) calc(50% - .9px) calc(50% - .1px), transparent calc(50% + .3px))}
 
-.person .role{margin-bottom: 10px; color: var(--muted)}
+.person-back .flap{background: linear-gradient(135deg, var(--lavender) calc(50% - 1.3px), var(--outline) calc(50% - .9px) calc(50% - .1px), transparent calc(50% + .3px))}
 
-.person p:last-child{margin-bottom: 0}
+/* Hand-drawn arrow: curls out from behind the flap and over the front. It stays put while the fold moves */
+.corner::before, .corner::after{
+    content: ""; position: absolute; right: -9.5px; bottom: -9.5px; width: 57px; height: 57px; pointer-events: none;
+    background: url("images/turn-arrow.svg") 0 0 / 100% 100% no-repeat;
+}
+
+.corner::before{background-image: url("images/turn-arrow-tail.svg")}
+
+/* The back is the same corner seen from behind, so the fold is mirrored and the arrow curls back behind it */
+.person-back .corner{right: auto; left: -1px; transform: scaleX(-1)}
+
+.person-back .corner::before{display: none}
+
+.person-back .corner::after{background-image: url("images/turn-arrow-back.svg")}
+
+.corner:focus-visible{outline: 3px solid var(--purple); outline-offset: 1px}
+
+/* Phones have no hover, so the corner starts larger */
+@media (hover: none){
+    .corner{width: 42px; height: 42px}
+}
+
+/* Both sides sit in the same spot, one facing away */
+.flips{perspective: 1200px; cursor: pointer}
+
+.flips .person-card{display: grid; height: 100%; transform-style: preserve-3d}
+
+.flips .person-front, .flips .person-back{position: relative; grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden}
+
+.flips .person-back, .flipped .person-card{transform: rotateY(-180deg)}
+
+@media (prefers-reduced-motion: no-preference){
+    .flips .person-card{transition: transform .55s ease}
+
+    /* The arrow vanishes as the card turns, then appears on the other side */
+    .corner::before, .corner::after{opacity: 0; transition: opacity .1s}
+
+    .person:not(.flipped) .person-front .corner::before, .person:not(.flipped) .person-front .corner::after, .flipped .person-back .corner::after{opacity: 1; transition: opacity .25s .55s}
+}
+
+/* The corner slowly lifts and settles while the mouse is over the card. The script adds "peek" on hover and
+   takes it off once the corner has settled, so it never jumps. On the bio side it only moves twice */
+@keyframes fold{
+    50%{width: 45px; height: 45px}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference){
+    .peek:not(.flipped) .person-front .corner{animation: fold 1.8s ease-in-out infinite}
+
+    .peek.flipped .person-back .corner{animation: fold 1.8s .8s ease-in-out 2}
+}
+
+/* Keeps the longest name and its icon on one line on tablets */
+@media (min-width: 701px) and (max-width: 840px){
+    .team{gap: 10px}
+
+    .person h3{font-size: 16.5px}
+
+    .person-front{padding-bottom: 36px}
+
+    .person-back{padding: 19px 17px 13px}
+}
+
+/* The Lore: the name and the logo fold out like the questions on Contact, each with two columns inside */
+.lore-columns{display: grid; grid-template-columns: 1fr 1fr; gap: 44px; padding: 20px 20px 24px}
+
+.lore-columns p{margin: 0 0 14px}
+
+.lore p, .lore ol, .lore .logo-pair{max-width: none}
+
+.lore p, .lore li{text-wrap: pretty}
+
+.lore ol{margin: 0; padding-left: 22px}
+
+.lore ol li{margin-bottom: 8px}
+
+.lore li p{margin-bottom: 10px}
+
+.lore li p:last-child{margin-bottom: 0}
+
+.lore-aside{padding: 14px 20px; background-color: var(--pale-lavender)}
+
+.lore .logo-pair{align-self: start; gap: 14px; margin: 4px 0 0}
+
+.lore .about-quote{margin-top: 16px}
+
+.lore-columns > div > :last-child{margin-bottom: 0}
+
+/* Same brown and padding as the "Express interest" buttons */
+.about-button{margin: 32px 0 0; font-size: 17px}
+
+.about-button a.button{padding: 11px 22px 8px; font-size: 17px}
 
 
 /* Programs & Research page */
 
-.stream{padding: 32px 0 20px; border-top: 1px solid var(--rule); scroll-margin-top: 16px}
+.stream{padding: 24px 0 14px; border-top: 1px solid var(--rule); scroll-margin-top: 16px}
 
 /* Programs & Research: the sections on the left, and a menu on the right that stays with you as you scroll */
 .programs{display: grid; grid-template-columns: minmax(24px, 1fr) minmax(0, 592px) 340px minmax(24px, 1fr)}
 
 /* Pale purple panel behind the title, the full width of the screen */
-.page-top{grid-area: 1 / 1 / 2 / -1; min-height: 258px; align-content: start; display: grid; grid-template-columns: subgrid; padding: 40px 0 36px; background-color: var(--pale-lavender)}
+.page-top{grid-area: 1 / 1 / 2 / -1; min-height: 220px; align-content: start; display: grid; grid-template-columns: subgrid; padding: 40px 0 36px; background-color: var(--pale-lavender)}
 
 .page-top > *{grid-column: 2}
 
@@ -349,24 +509,15 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 
 .streams{grid-area: 2 / 2; padding-top: 12px; padding-bottom: 72px}
 
-/* z-index keeps the links clickable above the column that holds the quotes */
-.stream-menu{position: sticky; z-index: 1; top: 24px; grid-area: 1 / 3 / 3 / 4; align-self: start; margin: 26px 0 72px 40px; background-color: var(--pale-lavender); font-family: var(--sans); font-size: 16px}
+/* The menu stops scrolling just before the top of the window cuts into the word "Fellowships", then slides off the panel and follows you down.
+   It is the same purple as the panel, so its box only shows once it is past the panel.
+   z-index keeps the links clickable above the column that holds the quotes */
+.stream-menu{position: sticky; z-index: 1; top: 10px; grid-area: 1 / 3 / 3 / 4; align-self: start; margin: 26px 0 72px 40px; background-color: var(--pale-lavender); font-family: var(--sans); font-size: 16px}
 
 /* Clicking a name glides down to its section, unless the visitor has turned animations off */
 @media (prefers-reduced-motion: no-preference){
     html:has(.stream-menu){scroll-behavior: smooth}
 }
-
-/* The menu scrolls up with the panel and fades out, then fades back in as a box when the panel has nearly gone (see the script in programs.html) */
-@media (min-width: 701px){
-    .quotes-appear .stream-menu:not(.following){position: relative; top: 0; transition: opacity .15s}
-
-    .quotes-appear .stream-menu.leaving:not(:focus-within){opacity: 0}
-
-    .stream-menu.following{animation: menu-appears .35s}
-}
-
-@keyframes menu-appears{from{opacity: 0}}
 
 .stream-menu h2{margin: 0; padding: 13px 14px 9px; font-size: 17.5px; line-height: 1.3}
 
@@ -388,34 +539,55 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 @media (max-width: 840px){
     .programs{grid-template-columns: 24px minmax(0, 1fr) 260px 24px}
 
-    .page-top{min-height: 292px}
+    .page-top{min-height: 220px}
 
     .stream-menu{margin-top: 27px; margin-left: 28px; font-size: 14.5px}
 }
 
 .streams .stream:first-child{border-top: 0}
 
-.stream-question{margin-bottom: 12px; font-size: 20px; font-style: italic}
+.stream-areas, .stream-columns{font-size: 16px; line-height: 1.45}
 
-.stream-columns{display: grid; gap: 22px; margin-top: 24px}
+.stream-intro{margin-bottom: 10px; font-size: 16.5px; line-height: 1.5; text-wrap: pretty}
 
-.stream h2{margin: 0 0 4px}
+.stream-areas{margin-bottom: 0}
 
-.stream h3{margin-bottom: 8px; font-size: 17.5px}
+.stream-areas + .stream-areas{margin-top: 4px}
 
-/* "Express interest" at the end of each fellowship */
-.stream > a.button{margin: 10px 0 14px; padding: 8px 16px 5px; font-size: 17px}
+.stream-columns{display: grid; gap: 12px; margin-top: 14px}
+
+.stream-columns ul{margin-bottom: 0}
+
+.stream-columns li{margin-bottom: 3px}
+
+.stream h2{margin: 0 0 8px; font-size: 24px}
+
+.stream h3{margin-bottom: 4px; font-size: 16px}
+
+/* "Express interest": at the end of each fellowship, or beside its name where there is room */
+.stream > a.button{margin: 20px 0 16px; padding: 10px 20px 7px; font-size: 16px}
+
+.stream > .open-soon{display: inline-block; margin: 14px 0 10px; color: var(--muted); font-family: var(--sans); font-size: 16px}
+
+@media (min-width: 960px){
+    .stream > a.button, .stream > .open-soon{position: absolute; top: 21px; right: 0; margin: 0}
+
+    .stream > .open-soon{top: 29px}
+
+    /* Keeps the text clear of the button */
+    .stream h2{margin-bottom: 20px}
+}
 
 /* Vanessa's quotes: they sit under the side menu, next to the section they belong to */
 .streams .stream{position: relative}
 
 /* Runs on past the end of its section, so the quote stays put until the next section takes over */
-.says{position: absolute; top: 32px; bottom: -450px; left: calc(100% + 40px); width: 300px}
+.says{position: absolute; top: 24px; bottom: -450px; left: calc(100% + 40px); width: 300px}
 
-.says figure{position: sticky; top: 260px; margin: 0}
+.says figure{position: sticky; top: 246px; margin: 0}
 
 /* Room for the last quote to stay below the menu at the bottom of the page */
-#stream-law .says{bottom: -100px}
+#mathematical-alignment .says{bottom: -100px}
 
 .says blockquote{margin: 0; padding: 16px 18px 13px; border-radius: 14px; background-color: var(--pale-lavender); font-size: 16.5px; line-height: 1.5}
 
@@ -432,7 +604,7 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 @media (max-width: 840px){
     .says{left: calc(100% + 28px); width: 232px}
 
-    .says figure{top: 293px}
+    .says figure{top: 279px}
 }
 
 /* Each quote fades in when you reach its section */
@@ -452,34 +624,112 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 
 .page-panel p{margin: 0; font-size: 19px; line-height: 1.55; text-wrap: pretty}
 
+/* Small print under the intro on Social Events */
+.page-panel .conduct{margin-top: 14px; color: var(--muted); font-size: 15.5px; line-height: 1.5}
+
+/* Code of Conduct page */
+.code{padding-top: 36px; padding-bottom: 64px}
+
+.code h2{margin: 40px 0 10px}
+
+.code h2:first-child{margin-top: 0}
+
+.code h3{margin: 22px 0 4px; font-size: 18.5px}
+
+.code .urgent{max-width: 700px; margin: 0 0 20px; padding: 18px 22px; background-color: var(--pale-lavender)}
+
+.code .urgent p{margin: 0 0 8px}
+
+.code .urgent p:last-child{margin-bottom: 0}
+
+.code a[href^="tel:"]{white-space: nowrap}
+
+/* Social Events has a photo beside the title */
+.panel-with-photo{display: grid; grid-template-columns: 1fr minmax(0, 47%); gap: 5%; align-items: center}
+
+.panel-with-photo img{display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 60%}
+
 .upcoming{padding-top: 44px; padding-bottom: 64px}
 
 .upcoming h2{margin-top: 0}
 
-/* The links in the two sentences at the top of Social Events are only underlined on hover */
-.page-panel p a:not(:hover), .upcoming p a:not(:hover){text-decoration: none}
+.scribbled{display: inline-block; padding-bottom: 12px; background: url(images/scribble-1.svg) 50% 100% / 100% 13px no-repeat}
+
+/* The links in the text on Social Events are only underlined on hover */
+.page-panel p a:not(:hover), .upcoming p a:not(:hover), .event p a:not(:hover){text-decoration: none}
+
+/* The Instagram and sign-up line, in a plain box */
+.stay-updated{width: fit-content; margin: 20px 0 0; padding: 14px 22px; background-color: var(--pale-lavender); text-wrap: balance}
 
 /* This semester's events: boxes like Our Network, with the name on top and the description below.
    The shadow is a solid rectangle behind each box; the padding keeps it level with the page's right edge */
-.planned{display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px 20px; max-width: none; margin: 28px 0 0; padding: 0 7px 7px 0; list-style: none}
+.planned{display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 20px; max-width: none; margin: 30px 0 0; padding: 0 7px 7px 0; list-style: none}
 
-.planned li{display: grid; grid-column: span 2; grid-template-rows: auto 1fr; margin: 0; background-color: #faf9fd; box-shadow: 7px 7px 0 var(--lavender); text-align: center}
+.planned li{display: grid; grid-template-rows: auto auto 1fr; margin: 0; background-color: #faf9fd; box-shadow: 7px 7px 0 var(--lavender); text-align: center}
 
-.planned h3{display: flex; flex-direction: column; justify-content: center; min-height: 108px; margin: 0; padding: 14px 16px; background-color: var(--pale-lavender); font-family: var(--serif); font-size: 22.5px; font-weight: 400; line-height: 1.25; text-wrap: balance}
+.planned img{display: block; width: 100%; height: auto}
+
+.planned h3{display: flex; flex-direction: column; justify-content: center; min-height: 116px; margin: 0; padding: 14px 16px; background-color: var(--pale-lavender); font-family: var(--serif); font-size: 22.5px; font-weight: 400; line-height: 1.25; text-wrap: balance}
+
+/* A hand-drawn line under each name, in three shapes so neighbouring cards differ */
+.planned h3 span{align-self: center; padding-bottom: 11px; background: url(images/scribble-1.svg) 50% 100% / 100% 12px no-repeat}
+
+.planned li:is(:nth-child(2), :nth-child(4), :nth-child(8)) h3 span{background-image: url(images/scribble-2.svg)}
+
+.planned li:is(:nth-child(3), :nth-child(5)) h3 span{background-image: url(images/scribble-3.svg)}
 
 /* The second part of a longer event name */
-.planned h3 span{margin-top: 5px; color: var(--muted); font-size: 15px; line-height: 1.35; text-wrap: balance}
+.planned h3 small{margin-top: 5px; color: var(--muted); font-size: 15px; line-height: 1.35; text-wrap: balance}
 
-.planned p{margin: 0; padding: 20px 14px 24px; font-size: 16px; line-height: 1.55; text-wrap: balance}
+.planned p{margin: 0; padding: 18px 16px 22px; font-size: 15px; line-height: 1.55; text-wrap: balance}
 
-/* Eight events leave two for the last row: make them wider so they fill it */
-.planned li:nth-child(3n + 1):nth-last-child(2), .planned li:nth-child(3n + 2):last-child{grid-column: span 3}
+/* The space after the last event: a pale grey box with no shadow, quieter than the event cards */
+.planned .more-to-come{grid-template-rows: none; align-content: center; padding: 30px 16px; background-color: #f8f7f5; box-shadow: none; color: var(--muted); font-size: 21px; font-style: italic}
+
+.more-to-come div{display: grid}
+
+.more-to-come small{font-size: 16px; font-style: normal}
+
+.more-to-come a:not(:hover){text-decoration: none}
+
+/* Cards rise from below as they scroll into view, lifting off their shadow.
+   The first row (three cards, two on tablets, one on phones) is there from the start */
+@media screen and (prefers-reduced-motion: no-preference){
+    .cards-wait .planned li{transition: opacity .25s, transform .5s cubic-bezier(.2, 1.25, .4, 1), box-shadow .5s}
+
+    .cards-wait .planned li:nth-child(n + 4):not(.up){opacity: 0; transform: translateY(90px); box-shadow: 0 0 0 var(--lavender)}
+}
+
+@media screen and (max-width: 920px) and (prefers-reduced-motion: no-preference){
+    .cards-wait .planned li:nth-child(3):not(.up){opacity: 0; transform: translateY(90px); box-shadow: 0 0 0 var(--lavender)}
+}
+
+@media screen and (max-width: 700px) and (prefers-reduced-motion: no-preference){
+    .cards-wait .planned li:nth-child(2):not(.up){opacity: 0; transform: translateY(90px); box-shadow: 0 0 0 var(--lavender)}
+}
 
 /* Two across on tablets */
 @media (max-width: 920px){
     .planned{grid-template-columns: repeat(2, 1fr)}
 
-    .planned li:nth-child(n):nth-last-child(n){grid-column: auto}
+    .planned .more-to-come{grid-column: 1 / -1}
+}
+
+/* Recurring events: one wide card each, with the name on the left and as wide as the cards above */
+.upcoming .recurring-heading{margin-top: 52px}
+
+.planned.recurring{grid-template-columns: 1fr; margin-top: 24px}
+
+.planned.recurring li{grid-template-columns: calc((100% - 40px) / 3) 1fr; grid-template-rows: none; text-align: left}
+
+.planned.recurring h3{text-align: center}
+
+.planned.recurring p{align-self: center; max-width: none; padding: 20px 24px; font-size: 18px; line-height: 1.55; text-wrap: wrap}
+
+@media (max-width: 700px){
+    .planned.recurring li{grid-template-columns: 1fr; text-align: center}
+
+    .planned.recurring p{padding: 18px 16px 22px; font-size: 15px; text-wrap: balance}
 }
 
 /* Past events: smaller, and in a band of their own at the bottom of the page */
@@ -491,23 +741,21 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 
 .event + .event{margin-top: 32px}
 
+/* Photos under a past event */
+.event-photos{display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 8px}
+
+.event-photos img{aspect-ratio: 3 / 2; object-fit: cover}
+
 .event img{display: block; width: 100%}
+
+/* Lines the photo up with the event's name beside it */
+.event > img{margin-top: 6px}
 
 .event h3{font-size: 18.5px}
 
-.event p{margin-bottom: 12px}
+.event p{margin-bottom: 12px; text-wrap: pretty}
 
 .event-date{color: var(--muted)}
-
-.past details{margin: 0; padding: 0; background: none}
-
-.past summary{width: fit-content; color: var(--purple); font-size: 16px}
-
-.past summary:hover{text-decoration: underline; text-underline-offset: 3px}
-
-.past details ul{margin: 12px 0}
-
-.past details p{margin: 0}
 
 
 /* Fold-out sections */
@@ -518,34 +766,51 @@ summary{font-weight: 600; cursor: pointer}
 
 details p{margin: 12px 0 4px}
 
+/* Frequently Asked Questions on the Contact page: each question is a long purple bar that opens to show its answer */
+.questions{display: grid; gap: 8px}
+
+.questions details{max-width: none; margin: 0; padding: 0; background-color: #f8f7fc}
+
+.questions summary{
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 13px 20px; background-color: var(--pale-lavender); font-size: 17px; list-style: none;
+}
+
+.questions summary::-webkit-details-marker{display: none}
+
+/* Small arrow on the right: points down, then up when open */
+.questions summary::after{
+    content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0;
+    border: solid var(--brown); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+.questions details[open] summary::after{margin-top: 5px; transform: rotate(-135deg)}
+
+.questions details > p, .questions details > ul{margin: 0; padding-top: 16px; padding-right: 20px; padding-bottom: 18px}
+
+.questions details > p{padding-left: 20px}
+
+.questions details > ul{padding-left: 40px}
+
+.questions li:last-child{margin-bottom: 0}
+
+/* A list straight after a sentence sits close to it */
+.questions details > p:has(+ ul){margin-bottom: 0; padding-bottom: 0}
+
+.questions details > p + ul{margin-top: 0; padding-top: 6px}
+
+@media (hover: hover){
+    .questions summary:hover{background-color: #dedbef}
+
+    .get-involved .questions summary:hover{background-color: var(--lavender)}
+}
+
 
 /* Our Supporters page */
 
 .supporters{padding-top: 40px; padding-bottom: 36px}
 
 .supporters h1{margin-bottom: 20px; font-size: 32px}
-
-/* Pale purple section at the bottom, like the lower half of the home page */
-.support-us{--rule: #c9c5e0; padding: 44px 0 52px; background-color: var(--pale-lavender)}
-
-.support-us h2{margin-top: 0}
-
-.lead{font-size: 19px; line-height: 1.55}
-
-.support-columns{display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 28px}
-
-.support-columns > div{padding-top: 20px; border-top: 1px solid var(--rule)}
-
-.support-columns h3{margin-bottom: 10px; font-size: 18.5px}
-
-.support-columns li{text-wrap: pretty}
-
-.support-columns p:last-child, .support-columns ul{margin-bottom: 0}
-
-/* Keeps the email address on one line */
-@media (max-width: 800px){
-    .support-columns a.button{padding: 10px 14px 7px; font-size: clamp(14.5px, 4.6vw, 16.5px); white-space: nowrap}
-}
 
 .supporter{
     display: grid; grid-template-columns: 228px 1fr; gap: 32px;
@@ -591,12 +856,16 @@ details p{margin: 12px 0 4px}
 
 .supporter p a:hover{text-decoration: underline}
 
-/* Our Network: three pale purple boxes with a white line between them. The logo sits on a slightly deeper purple than the text, and both darken when you hover */
+/* Our Network: pale purple boxes with a white line between them, three across with the last two centred underneath. The logo sits on a slightly deeper purple than the text, and both darken when you hover */
 .network{padding-bottom: 48px}
 
 .network h2{margin: 4px 0 16px; text-align: center}
 
-.network-groups{display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px}
+.network-groups{display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px}
+
+.network-groups > .supporter{grid-column: span 2}
+
+.network-groups > .supporter:nth-child(4){grid-column: 2 / span 2}
 
 .network .supporter{grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 0; border: none; background-color: #faf9fd}
 
@@ -610,6 +879,27 @@ details p{margin: 12px 0 4px}
 @media (hover: hover){
     .network .supporter:hover{background-color: #f4f3fa}
 }
+
+/* "Australia" beside the PauseAI logo, set the way their own website does it */
+.supporter-logo a:has(.country){gap: 7px}
+
+.supporter-logo .country{width: auto; padding-left: 7px; border-left: 2px solid #f68b1e; color: #000; font: 700 16.5px/16.5px "Saira Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.02em}
+
+/* Advisers: side by side, each with a photo and the description beside it */
+.advisors{padding-bottom: 64px}
+
+.advisors h2{margin: 0 0 16px; text-align: center}
+
+.advisor-list{display: grid; grid-template-columns: 1fr 1fr; gap: 8px}
+
+.advisor{display: grid; grid-template-columns: 148px 1fr; align-items: center; background-color: #faf9fd}
+
+/* The photo fills the full height of its box */
+.advisor img{display: block; width: 100%; height: 100%; object-fit: cover}
+
+.advisor p{margin: 0; padding: 14px 20px; font-family: var(--sans); font-size: 15.5px; line-height: 1.6; text-wrap: pretty}
+
+.advisor a:not(:hover){text-decoration: none}
 
 /* Hides the black corners of QuASI's round logo */
 .supporter-logo .quasi{border-radius: 50%}
@@ -628,28 +918,152 @@ blockquote p{margin-bottom: 10px}
 blockquote .quote-source{color: var(--muted); font-size: 16px}
 
 
-/* Resources page: keeps some space below the panel while the page is empty */
+/* Resources page */
 
-.resources{min-height: max(360px, 100vh - 346px)}
+#reading{margin-top: 0}
+
+/* "Start here" on the left, then the other two sections under each other on the right, with their links two across */
+.reading-lists{display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: auto 1fr; gap: 20px 36px; margin: 18px 0 0}
+
+.reading-lists section:first-child{grid-row: 1 / 3; padding: 20px 22px 6px; background-color: #f8f7fc}
+
+.reading-lists section:nth-child(2){padding-top: 20px}
+
+.reading-lists section:not(:first-child) ul{display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px}
+
+.reading-lists section:last-child{padding-top: 20px; border-top: 1px solid var(--rule)}
+
+.reading-lists ul{margin: 12px 0 0; padding: 0; list-style: none}
+
+.reading-lists h3{font-size: 19px}
+
+.reading-lists li{margin: 0 0 16px; line-height: 1.4; text-wrap: pretty}
+
+.reading-lists li a{font-family: var(--sans); font-size: 16px; font-weight: 600}
+
+.reading-lists li span{display: block; margin-top: 3px; color: var(--muted); font-size: 15.5px; line-height: 1.45}
+
+.reading-lists a:not(:hover), .involved a:not(:hover){text-decoration: none}
+
+.talk-first{
+    display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    margin: 0 0 18px; padding: 18px 24px; background-color: var(--pale-lavender);
+}
+
+.talk-first p{max-width: 680px; margin: 0; font-size: 17px; line-height: 1.5}
+
+.talk-first a.button{flex: none; padding: 8px 16px 5px; font-size: 17px}
+
+/* Name and date on the left, description on the right, in line with the reading above */
+.involved > div{display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: auto 1fr; gap: 2px 44px; padding: 16px 0; border-top: 1px solid var(--rule)}
+
+.involved > div > p:not(.when){grid-column: 2; grid-row: 1 / 3}
+
+.involved h4{margin: 0; font-size: 18px; line-height: 1.35}
+
+/* Get involved: a purple band across the page with very pale boxes on it */
+.get-involved{padding: 40px 0 56px; background-color: var(--pale-lavender)}
+
+.get-involved h2{margin: 0 0 14px; line-height: 1.2}
+
+.get-involved .questions details{background-color: #f3f1fa}
+
+.get-involved .questions summary{background-color: #dcd9ee}
+
+/* The three kinds of opportunities fold away, like the questions on Contact. The first starts open */
+.opportunity-groups h3{margin: 0; font-size: 19px}
+
+/* The square logo fills the left end of the bar */
+.with-logo img{width: 50px; height: 50px; margin: -13px -6px -13px -20px}
+
+.with-logo h3{margin-right: auto}
+
+.opportunity-groups .involved{padding: 4px 20px 6px}
+
+.opportunity-groups .involved > div:first-child{border-top: 0}
+
+.opportunity-groups .talk-first{margin: 20px 20px 4px}
+
+.involved p{margin: 0; font-size: 17px; line-height: 1.5; text-wrap: pretty}
+
+.involved .when{color: var(--muted); font-family: var(--sans); font-size: 15px}
+
+/* Closing dates stand out from "open soon" */
+.involved .closes{color: var(--text); font-weight: 600}
+
+@media (max-width: 800px){
+    .reading-lists{grid-template-columns: 1fr; grid-template-rows: none; gap: 20px}
+
+    .reading-lists section:first-child{grid-row: auto}
+
+    .reading-lists section:nth-child(n+2){padding-top: 0; border-top: 0}
+
+    .talk-first{display: block; padding: 18px 20px}
+
+    .talk-first a.button{margin-top: 14px}
+
+    .involved > div{grid-template-columns: 1fr; grid-template-rows: none; gap: 4px}
+
+    .involved > div > p:not(.when){grid-column: auto; grid-row: auto}
+}
+
+/* One link across on phones */
+@media (max-width: 560px){
+    .reading-lists section:not(:first-child) ul{display: block}
+
+    .questions .with-logo{gap: 12px}
+
+    .with-logo img{margin-right: 0}
+}
 
 
 /* Footer */
 
 footer{background-color: var(--lavender); border-top: 4px solid var(--olive); font-size: 16px}
 
-footer .wrap{display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding-top: 28px; padding-bottom: 32px}
+footer .wrap{display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px 40px; padding-top: 28px; padding-bottom: 32px}
 
-footer p{margin: 0 0 4px}
+footer p{margin: 0 0 4px; text-wrap: balance}
 
-footer a{color: var(--text)}
+footer a:not(.button){color: var(--text)}
 
-footer .wrap > div:first-child{flex: none}
+/* Name and sign-up button, then a thin line, then the contact links */
+footer .footer-main{display: flex; align-items: stretch}
 
-footer .footer-usu{flex: 0 1 330px; font-size: 14px; line-height: 1.5; text-align: right}
+footer .footer-main > div{padding-right: 26px}
+
+footer .footer-social{display: flex; flex-direction: column; align-items: flex-start; margin: 0; padding-left: 18px; border-left: 1px solid #a5a0cc}
+
+footer .footer-social a{display: flex; align-items: center; gap: 8px; padding: 3px 6px; text-decoration: none}
+
+footer .footer-social a:hover{color: var(--purple); text-decoration: underline 1px}
+
+/* Lifted so the middle of the letters is level with the middle of the icon */
+footer .footer-social span{position: relative; top: -2px}
+
+footer .footer-social svg{display: block}
+
+/* Sits at the bottom left, level with the small print on the right */
+footer .footer-questions{align-self: end; margin: 0; font-size: 12px; line-height: 1.5}
+
+footer .footer-usu{grid-column: 2; grid-row: 1 / 3; font-size: 14px; line-height: 1.5; text-align: right}
 
 footer .footer-usu img{display: block; margin: 4px 0 12px auto}
 
-footer .footer-usu p{margin-bottom: 0; text-wrap: balance}
+footer .footer-usu p{margin-bottom: 0}
+
+footer .footer-usu .footer-small{max-width: 310px; margin: 10px 0 0 auto; font-size: 12px}
+
+footer a.button{margin-top: 8px; padding: 8px 16px 5px; background-color: var(--pale-lavender); color: var(--text); font-size: 17px}
+
+footer a.button:hover{background-color: #bab6de}
+
+@media (max-width: 920px){
+
+    footer .wrap{column-gap: 24px}
+
+    footer .footer-usu .footer-small{max-width: 210px}
+}
 
 
 /* Phones */
@@ -709,29 +1123,47 @@ footer .footer-usu p{margin-bottom: 0; text-wrap: balance}
 
     .intro, .mission{grid-template-columns: 1fr; gap: 24px}
 
-    .sign-up{grid-template-columns: 1fr; gap: 10px; margin-top: 32px; padding-top: 28px}
-
     .intro > div{padding-bottom: 0}
 
     .intro p:first-child{margin-bottom: 22px; font-size: 24px}
 
     .opportunity{display: block}
 
-    .opportunity > a, .opportunity .open-soon{display: inline-block; margin-top: 10px}
+    .opportunity > a, .opportunity .open-soon{display: inline-block; margin-top: 14px}
 
     .page-body{padding-top: 32px; padding-bottom: 48px}
 
-    .about-columns{grid-template-columns: 1fr; gap: 40px; margin-bottom: 44px}
+    .about-columns{grid-template-columns: 1fr; gap: 32px}
 
-    .person{grid-template-columns: 1fr; gap: 16px}
+    .risks{grid-template-columns: 1fr; gap: 16px}
 
-    .person img{width: 150px}
+    .risk-quotes{grid-template-columns: 1fr; gap: 12px}
+
+    .risk-quote{padding: 18px 20px}
+
+    .team{grid-template-columns: 1fr}
+
+    .person img{flex-basis: 240px; min-height: 240px}
+
+    .about-intro{columns: 1}
+
+    .lore-columns{grid-template-columns: 1fr; gap: 28px}
 
     .supporter{grid-template-columns: 1fr; gap: 0}
 
     .supporter > div:last-child{padding: 14px 0 22px}
 
     .network-groups{grid-template-columns: 1fr}
+
+    .network-groups > .supporter:nth-child(n){grid-column: auto}
+
+    .advisor-list{grid-template-columns: 1fr}
+
+    .advisor{grid-template-columns: 116px 1fr; align-items: start}
+
+    .advisor img{height: auto}
+
+    .advisor p{padding: 12px 16px}
 
     .network .supporter > div:last-child{padding: 16px 18px 18px}
 
@@ -749,6 +1181,8 @@ footer .footer-usu p{margin-bottom: 0; text-wrap: balance}
 
     .past h2{font-size: 21.5px}
 
+    .panel-with-photo{grid-template-columns: 1fr; gap: 20px}
+
     .planned{grid-template-columns: 1fr}
 
     .planned h3{min-height: 0; padding: 16px 18px}
@@ -757,17 +1191,13 @@ footer .footer-usu p{margin-bottom: 0; text-wrap: balance}
 
     .event{grid-template-columns: 1fr; gap: 16px}
 
-    .event img{max-width: 300px}
+    .event > img{margin-top: 0}
 
     .supporters{padding-top: 28px; padding-bottom: 20px}
 
     .supporters h1{margin-bottom: 20px; font-size: 25px}
 
-    .support-us{padding: 32px 0 40px}
-
-    .lead{font-size: 18px}
-
-    .support-columns{grid-template-columns: 1fr; gap: 28px; margin-top: 24px}
+    .get-involved{padding: 30px 0 40px}
 
     .logo-pair{gap: 12px}
 
@@ -785,9 +1215,19 @@ footer .footer-usu p{margin-bottom: 0; text-wrap: balance}
 
     footer .wrap{display: block}
 
-    footer .footer-usu{margin-top: 20px; text-align: left}
+    footer .footer-main{display: block}
+
+    footer .footer-main > div{padding-right: 0}
+
+    footer .footer-social{margin: 16px 0 0 -6px; padding-left: 0; border-left: 0}
+
+    footer .footer-questions{margin-top: 10px}
+
+    footer .footer-usu{margin-top: 24px; text-align: left}
 
     footer .footer-usu img{margin-left: 0}
+
+    footer .footer-usu .footer-small{max-width: none; margin-left: 0}
 }
 
 /* On phones the menu is two even columns */
