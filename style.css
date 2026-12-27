@@ -221,9 +221,11 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 .mission blockquote{margin: 0 0 24px; padding: 0; font-size: 18.5px; line-height: 1.5}
 
 /* Staggered: the first quote sits to the left, the second to the right */
-.mission blockquote:first-of-type{max-width: 310px; margin-bottom: 96px}
+.mission blockquote:first-of-type{max-width: 310px; margin-bottom: 72px}
 
 .mission blockquote .quote-source{max-width: 280px}
+
+.mission blockquote:last-child p{max-width: 200px; margin-left: auto}
 
 .mission blockquote:last-child .quote-source{max-width: 190px; margin-left: auto}
 
@@ -234,7 +236,7 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 
 .mission-quotes blockquote{position: relative}
 
-.ribbon{position: absolute; top: 0; left: 0; width: 100%; height: 332px; overflow: visible}
+.ribbon{position: absolute; top: 0; left: 0; width: 100%; height: 312px; overflow: visible}
 
 .ribbon-draw{fill: none; stroke: #ffffff; stroke-width: 30; stroke-dasharray: 1; stroke-dashoffset: 0}
 
@@ -747,6 +749,9 @@ figcaption{margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1
 
 .planned.recurring h3{text-align: center}
 
+/* No scribble under these names, as the heading above already has one */
+.planned.recurring li h3 span{padding-bottom: 0; background: none}
+
 .planned.recurring p{align-self: center; max-width: none; padding: 20px 24px; font-size: 18px; line-height: 1.55; text-wrap: wrap}
 
 @media (max-width: 700px){
@@ -1243,7 +1248,7 @@ footer a.button:hover{background-color: #bab6de}
 
     .mission > div:first-child p{margin-bottom: 14px; font-size: 17.5px}
 
-    .mission blockquote .quote-source, .mission blockquote:last-child .quote-source{max-width: none}
+    .mission blockquote .quote-source, .mission blockquote:last-child p, .mission blockquote:last-child .quote-source{max-width: none; margin-left: 0}
 
     .mission blockquote:first-of-type, .mission blockquote:last-child{max-width: none; margin-left: 0; text-align: left}
 
