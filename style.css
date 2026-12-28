@@ -944,9 +944,6 @@ details p{margin: 12px 0 4px}
 /* Hides the black corners of QuASI's round logo */
 .supporter-logo .quasi{border-radius: 50%}
 
-/* AI Safety ANU's letters are white, so their logo sits on black like on their own website */
-.supporter-logo .anu{box-sizing: content-box; padding: 14px 15px; background-color: #000}
-
 
 
 /* The Lore page */
