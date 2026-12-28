@@ -884,7 +884,7 @@ details p{margin: 12px 0 4px}
 
 .supporter p a:hover{text-decoration: underline}
 
-/* Our Network: pale purple boxes with a white line between them, three across with the last two centred underneath. The logo sits on a slightly deeper purple than the text, and both darken when you hover */
+/* Our Network: pale purple boxes with a white line between them, three across. The logo sits on a slightly deeper purple than the text, and both darken when you hover */
 .network{padding-bottom: 48px}
 
 .network h2{margin: 4px 0 16px; text-align: center}
@@ -893,10 +893,9 @@ details p{margin: 12px 0 4px}
 
 .network-groups > .supporter{grid-column: span 2}
 
-.network-groups > .supporter:nth-child(4){grid-column: 2 / span 2}
-
-/* With only four groups: two rows of two, in the middle */
+/* With five groups: the last two centred underneath. With four: two rows of two, in the middle */
 @media (min-width: 701px){
+    .network-groups > .supporter:nth-child(4):nth-last-child(2){grid-column: 2 / span 2}
     .network-groups:has(> .supporter:nth-child(4):last-child) > .supporter:nth-child(odd){grid-column: 2 / span 2}
     .network-groups:has(> .supporter:nth-child(4):last-child) > .supporter:nth-child(even){grid-column: 4 / span 2}
 }
@@ -944,6 +943,9 @@ details p{margin: 12px 0 4px}
 
 /* Hides the black corners of QuASI's round logo */
 .supporter-logo .quasi{border-radius: 50%}
+
+/* AI Safety ANU's letters are white, so their logo sits on black like on their own website */
+.supporter-logo .anu{box-sizing: content-box; padding: 14px 15px; background-color: #000}
 
 
 
