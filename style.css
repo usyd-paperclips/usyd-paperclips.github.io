@@ -109,7 +109,7 @@ ul.clips li::before{
 
 .masthead .join:hover{background-color: #bab6de; text-decoration: underline}
 
-.masthead .join:focus-visible{outline-color: #ffffff}
+.masthead a:focus-visible{outline-color: #ffffff}
 
 nav.menu{background-color: var(--lavender); border-bottom: 1px solid var(--olive)}
 
