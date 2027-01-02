@@ -1082,7 +1082,7 @@ footer .footer-social a{display: flex; align-items: center; gap: 8px; padding: 3
 footer .footer-social a:hover{color: var(--purple); text-decoration: underline 1px}
 
 /* Lifted so the middle of the letters is level with the middle of the icon */
-footer .footer-social span{position: relative; top: -2px}
+footer .footer-social span{position: relative; top: -2px; white-space: nowrap}
 
 footer .footer-social svg{display: block}
 
